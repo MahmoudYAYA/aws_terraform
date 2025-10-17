@@ -1,0 +1,51 @@
+<div class="container">
+  <header class="header">
+    <h1>🚀 {{ title }}</h1>
+    <p>Frontend Angular + Backend Node.js déployés sur AWS avec Terraform</p>
+  </header>
+
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">⏳ Chargement...</div>
+
+  <section *ngIf="health" class="card health-card">
+    <h2>✅ Backend Status</h2>
+    <div class="info">
+      <p>
+        <strong>Status:</strong> <span class="badge-success">{{ health.status }}</span>
+      </p>
+      <p><strong>Message:</strong> {{ health.message }}</p>
+      <p><strong>Timestamp:</strong> {{ health.timestamp | date : 'medium' }}</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>👥 Utilisateurs ({{ users.length }})</h2>
+
+    <div *ngIf="users.length === 0" class="empty">Aucun utilisateur</div>
+
+    <div class="users-grid">
+      <div *ngFor="let user of users" class="user-card">
+        <div class="avatar">{{ user.name.charAt(0) }}</div>
+        <div class="user-info">
+          <h3>{{ user.name }}</h3>
+          <p class="email">{{ user.email }}</p>
+          <span
+            class="badge"
+            [class.badge-admin]="user.role === 'Admin'"
+            [class.badge-user]="user.role === 'User'"
+          >
+            {{ user.role }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>📦 Projet d'apprentissage Terraform</p>
+    <p><small>Frontend: Angular | Backend: Node.js | Cloud: AWS</small></p>
+  </footer>
+</div>
